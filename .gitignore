@@ -1,0 +1,22 @@
+# Binaries
+bin/
+dist/
+styx
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test & coverage
+*.out
+coverage.txt
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
