@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1b26"/>
+      <stop offset="100%" stop-color="#16161e"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, 'Courier New', monospace; }
+    .term-bg { fill: url(#bg-grad); stroke: #292e42; stroke-width: 1.5px; }
+    .dot-red { fill: #f7768e; }
+    .dot-yellow { fill: #e0af68; }
+    .dot-green { fill: #9ece6a; }
+    .title { fill: #7aa2f7; font-weight: bold; font-size: 13px; }
+    .sub { fill: #565f89; font-size: 12px; }
+    
+    .logo { fill: #1a1b26; font-weight: 800; font-size: 13px; }
+    .logo-bg { fill: #7aa2f7; }
+    .header-text { fill: #c0caf5; font-size: 13px; }
+    .header-dim { fill: #565f89; font-size: 13px; }
+    .status-online { fill: #9ece6a; font-weight: bold; }
+    .mode-badge { fill: #bb9af7; font-weight: bold; }
+
+    .tab-active-bg { fill: #7aa2f7; }
+    .tab-active-text { fill: #1a1b26; font-weight: bold; font-size: 12px; }
+    .tab-inactive-text { fill: #565f89; font-size: 12px; }
+
+    .pane-border { fill: none; stroke: #7aa2f7; stroke-width: 1.5; }
+    .pane-inactive { fill: none; stroke: #292e42; stroke-width: 1.2; }
+    .pane-title { fill: #7aa2f7; font-weight: bold; font-size: 12px; }
+    .pane-title-dim { fill: #565f89; font-size: 12px; }
+
+    .group-selected { fill: #7aa2f7; font-weight: bold; font-size: 13px; }
+    .group-item { fill: #a9b1d6; font-size: 13px; }
+    .group-type { fill: #bb9af7; font-size: 11px; }
+    
+    .node-selected { fill: #9ece6a; font-weight: bold; font-size: 13px; }
+    .node-active { fill: #7dcfff; font-weight: bold; font-size: 13px; }
+    .node-item { fill: #c0caf5; font-size: 13px; }
+    .latency-fast { fill: #9ece6a; font-size: 12px; }
+    .latency-mid { fill: #e0af68; font-size: 12px; }
+
+    .preview-label { fill: #7aa2f7; font-size: 12px; }
+    .preview-val { fill: #c0caf5; font-size: 12px; }
+
+    .key-cap { fill: #7aa2f7; }
+    .key-text { fill: #1a1b26; font-weight: 800; font-size: 11px; }
+    .key-desc { fill: #a9b1d6; font-size: 12px; }
+    .key-sep { fill: #3b4261; font-size: 12px; }
+  </style>
+
+  <!-- Terminal Window -->
+  <rect x="20" y="20" width="880" height="500" rx="10" class="term-bg" filter="url(#shadow)"/>
+
+  <!-- Window Controls -->
+  <circle cx="45" cy="42" r="5.5" class="dot-red"/>
+  <circle cx="63" cy="42" r="5.5" class="dot-yellow"/>
+  <circle cx="81" cy="42" r="5.5" class="dot-green"/>
+  <text x="440" y="46" text-anchor="middle" class="mono sub">styx — proxy dashboard</text>
+
+  <!-- Top Header Bar -->
+  <g transform="translate(40, 75)">
+    <rect x="0" y="-14" width="58" height="20" rx="3" class="logo-bg"/>
+    <text x="8" y="1" class="mono logo">STYX</text>
+    <text x="66" y="1" class="mono header-dim">v0.1.0 │</text>
+    <text x="135" y="1" class="mono header-text">Core: <tspan class="status-online">● Online</tspan> <tspan class="header-dim">http://127.0.0.1:9090</tspan> │ Mode: <tspan class="mode-badge">[Rule]</tspan> │ Env: <tspan class="status-online">127.0.0.1:7890</tspan> │ <tspan class="header-dim">↑ 12.4 KB/s ↓ 348.6 KB/s</tspan></text>
+  </g>
+
+  <!-- Separator Line -->
+  <line x1="40" y1="95" x2="880" y2="95" stroke="#292e42" stroke-width="1"/>
+
+  <!-- Tab Bar -->
+  <g transform="translate(40, 118)">
+    <rect x="0" y="-14" width="88" height="20" rx="3" class="tab-active-bg"/>
+    <text x="10" y="0" class="mono tab-active-text">1 Proxies</text>
+
+    <text x="110" y="0" class="mono tab-inactive-text">2 Health</text>
+    <text x="195" y="0" class="mono tab-inactive-text">3 Conns</text>
+    <text x="275" y="0" class="mono tab-inactive-text">4 Logs</text>
+  </g>
+
+  <!-- Left Pane: Outbound Groups (Focused / Active) -->
+  <g transform="translate(40, 140)">
+    <rect x="0" y="0" width="220" height="305" rx="5" class="pane-border"/>
+    <rect x="12" y="-6" width="135" height="14" fill="#1a1b26"/>
+    <text x="16" y="5" class="mono pane-title">● Outbound Groups</text>
+
+    <g transform="translate(14, 30)">
+      <!-- Item 1: PROXY (Selected) -->
+      <rect x="-4" y="-14" width="198" height="36" rx="4" fill="#24283b"/>
+      <text x="0" y="2" class="mono group-selected">▶ 🚀 PROXY</text>
+      <text x="16" y="16" class="mono group-type">[Selector] (18 nodes)</text>
+
+      <!-- Item 2: Auto -->
+      <text x="0" y="44" class="mono group-item">  ⚡ Auto-Select</text>
+      <text x="16" y="58" class="mono group-type">[URLTest]</text>
+
+      <!-- Item 3: OpenAI -->
+      <text x="0" y="86" class="mono group-item">  🤖 OpenAI</text>
+      <text x="16" y="100" class="mono group-type">[Selector]</text>
+
+      <!-- Item 4: Fallback -->
+      <text x="0" y="128" class="mono group-item">  🛡️ Fallback</text>
+      <text x="16" y="142" class="mono group-type">[Fallback]</text>
+    </g>
+  </g>
+
+  <!-- Right Top Pane: Nodes List -->
+  <g transform="translate(270, 140)">
+    <rect x="0" y="0" width="610" height="210" rx="5" class="pane-inactive"/>
+    <rect x="12" y="-6" width="145" height="14" fill="#1a1b26"/>
+    <text x="16" y="5" class="mono pane-title-dim">○ Proxy Nodes (18)</text>
+
+    <g transform="translate(16, 28)">
+      <!-- Row 1: Active current node -->
+      <rect x="-6" y="-12" width="588" height="22" rx="3" fill="#1f2335"/>
+      <text x="0" y="3" class="mono node-selected">▶ ● HK-BGP-01 (Now)</text>
+      <text x="360" y="3" class="mono latency-fast">38ms</text>
+      <text x="460" y="3" class="mono header-dim">Shadowsocks</text>
+
+      <!-- Row 2 -->
+      <text x="0" y="28" class="mono node-item">    ● HK-BGP-02</text>
+      <text x="360" y="28" class="mono latency-fast">42ms</text>
+      <text x="460" y="28" class="mono header-dim">Shadowsocks</text>
+
+      <!-- Row 3 -->
+      <text x="0" y="53" class="mono node-item">    ● SG-Premium-01</text>
+      <text x="360" y="53" class="mono latency-fast">56ms</text>
+      <text x="460" y="53" class="mono header-dim">Vmess</text>
+
+      <!-- Row 4 -->
+      <text x="0" y="78" class="mono node-item">    ● JP-Tokyo-01</text>
+      <text x="360" y="78" class="mono latency-mid">89ms</text>
+      <text x="460" y="78" class="mono header-dim">Trojan</text>
+
+      <!-- Row 5 -->
+      <text x="0" y="103" class="mono node-item">    ● US-SiliconValley-01</text>
+      <text x="360" y="103" class="mono latency-mid">145ms</text>
+      <text x="460" y="103" class="mono header-dim">Shadowsocks</text>
+
+      <!-- Row 6 -->
+      <text x="0" y="128" class="mono node-item">    ● DIRECT</text>
+      <text x="360" y="128" class="mono latency-fast">0ms</text>
+      <text x="460" y="128" class="mono header-dim">Direct</text>
+    </g>
+  </g>
+
+  <!-- Right Bottom Pane: Node Preview / Metadata -->
+  <g transform="translate(270, 360)">
+    <rect x="0" y="0" width="610" height="85" rx="5" class="pane-inactive"/>
+    <rect x="12" y="-6" width="130" height="14" fill="#1a1b26"/>
+    <text x="16" y="5" class="mono pane-title-dim">○ Node Preview</text>
+
+    <g transform="translate(16, 26)">
+      <text x="0" y="0" class="mono preview-label">Target:</text>
+      <text x="55" y="0" class="mono preview-val">HK-BGP-01</text>
+
+      <text x="210" y="0" class="mono preview-label">Type:</text>
+      <text x="255" y="0" class="mono preview-val">Shadowsocks</text>
+
+      <text x="390" y="0" class="mono preview-label">UDP / TFO:</text>
+      <text x="470" y="0" class="mono latency-fast">✓ / ✓</text>
+
+      <text x="0" y="24" class="mono preview-label">History:</text>
+      <text x="55" y="24" class="mono preview-val">38ms, 41ms, 39ms (avg: 39ms) │ Alive: <tspan class="latency-fast">Yes</tspan></text>
+    </g>
+  </g>
+
+  <!-- Footer Key Badges -->
+  <g transform="translate(40, 480)">
+    <!-- Badge: Enter -->
+    <rect x="0" y="-12" width="46" height="18" rx="3" class="key-cap"/>
+    <text x="6" y="1" class="mono key-text">Enter</text>
+    <text x="52" y="1" class="mono key-desc">Switch Proxy</text>
+
+    <text x="142" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: Space -->
+    <rect x="156" y="-12" width="48" height="18" rx="3" class="key-cap"/>
+    <text x="162" y="1" class="mono key-text">Space</text>
+    <text x="210" y="1" class="mono key-desc">Pin Node</text>
+
+    <text x="280" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: / -->
+    <rect x="294" y="-12" width="22" height="18" rx="3" class="key-cap"/>
+    <text x="301" y="1" class="mono key-text">/</text>
+    <text x="322" y="1" class="mono key-desc">Filter</text>
+
+    <text x="370" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: t / T -->
+    <rect x="384" y="-12" width="38" height="18" rx="3" class="key-cap"/>
+    <text x="390" y="1" class="mono key-text">t / T</text>
+    <text x="428" y="1" class="mono key-desc">Speedtest</text>
+
+    <text x="500" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: m -->
+    <rect x="514" y="-12" width="22" height="18" rx="3" class="key-cap"/>
+    <text x="521" y="1" class="mono key-text">m</text>
+    <text x="542" y="1" class="mono key-desc">Mode</text>
+
+    <text x="585" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: L -->
+    <rect x="599" y="-12" width="20" height="18" rx="3" class="key-cap"/>
+    <text x="605" y="1" class="mono key-text">L</text>
+    <text x="625" y="1" class="mono key-desc">中/EN</text>
+
+    <text x="675" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: ? -->
+    <rect x="689" y="-12" width="20" height="18" rx="3" class="key-cap"/>
+    <text x="696" y="1" class="mono key-text">?</text>
+    <text x="715" y="1" class="mono key-desc">Help</text>
+  </g>
+</svg>

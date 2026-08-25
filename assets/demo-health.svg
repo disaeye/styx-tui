@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad-health" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1b26"/>
+      <stop offset="100%" stop-color="#16161e"/>
+    </linearGradient>
+    <filter id="shadow-health" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, 'Courier New', monospace; }
+    .term-bg { fill: url(#bg-grad-health); stroke: #292e42; stroke-width: 1.5px; }
+    .dot-red { fill: #f7768e; }
+    .dot-yellow { fill: #e0af68; }
+    .dot-green { fill: #9ece6a; }
+    .sub { fill: #565f89; font-size: 12px; }
+    
+    .logo { fill: #1a1b26; font-weight: 800; font-size: 13px; }
+    .logo-bg { fill: #7aa2f7; }
+    .header-text { fill: #c0caf5; font-size: 13px; }
+    .header-dim { fill: #565f89; font-size: 13px; }
+    .status-online { fill: #9ece6a; font-weight: bold; }
+    .mode-badge { fill: #bb9af7; font-weight: bold; }
+
+    .tab-active-bg { fill: #7aa2f7; }
+    .tab-active-text { fill: #1a1b26; font-weight: bold; font-size: 12px; }
+    .tab-inactive-text { fill: #565f89; font-size: 12px; }
+
+    .pane-border { fill: none; stroke: #7aa2f7; stroke-width: 1.5; }
+    .pane-title { fill: #7aa2f7; font-weight: bold; font-size: 12px; }
+
+    .col-header { fill: #7dcfff; font-weight: bold; font-size: 12px; }
+    .node-header { fill: #c0caf5; font-weight: bold; font-size: 12px; }
+
+    .cell-fast { fill: #9ece6a; font-weight: bold; font-size: 12px; }
+    .cell-mid { fill: #e0af68; font-weight: bold; font-size: 12px; }
+    .cell-slow { fill: #f7768e; font-weight: bold; font-size: 12px; }
+    .cell-direct { fill: #7aa2f7; font-size: 12px; }
+
+    .key-cap { fill: #7aa2f7; }
+    .key-text { fill: #1a1b26; font-weight: 800; font-size: 11px; }
+    .key-desc { fill: #a9b1d6; font-size: 12px; }
+    .key-sep { fill: #3b4261; font-size: 12px; }
+  </style>
+
+  <!-- Terminal Window -->
+  <rect x="20" y="20" width="880" height="500" rx="10" class="term-bg" filter="url(#shadow-health)"/>
+
+  <!-- Window Controls -->
+  <circle cx="45" cy="42" r="5.5" class="dot-red"/>
+  <circle cx="63" cy="42" r="5.5" class="dot-yellow"/>
+  <circle cx="81" cy="42" r="5.5" class="dot-green"/>
+  <text x="440" y="46" text-anchor="middle" class="mono sub">styx — developer health matrix</text>
+
+  <!-- Top Header Bar -->
+  <g transform="translate(40, 75)">
+    <rect x="0" y="-14" width="58" height="20" rx="3" class="logo-bg"/>
+    <text x="8" y="1" class="mono logo">STYX</text>
+    <text x="66" y="1" class="mono header-dim">v0.1.0 │</text>
+    <text x="135" y="1" class="mono header-text">Core: <tspan class="status-online">● Online</tspan> │ Mode: <tspan class="mode-badge">[Rule]</tspan> │ Health Concurrency: <tspan class="status-online">8 workers</tspan></text>
+  </g>
+
+  <!-- Separator Line -->
+  <line x1="40" y1="95" x2="880" y2="95" stroke="#292e42" stroke-width="1"/>
+
+  <!-- Tab Bar -->
+  <g transform="translate(40, 118)">
+    <text x="10" y="0" class="mono tab-inactive-text">1 Proxies</text>
+    <rect x="85" y="-14" width="80" height="20" rx="3" class="tab-active-bg"/>
+    <text x="95" y="0" class="mono tab-active-text">2 Health</text>
+    <text x="180" y="0" class="mono tab-inactive-text">3 Conns</text>
+    <text x="260" y="0" class="mono tab-inactive-text">4 Logs</text>
+  </g>
+
+  <!-- Main Pane: Health Matrix -->
+  <g transform="translate(40, 140)">
+    <rect x="0" y="0" width="840" height="305" rx="5" class="pane-border"/>
+    <rect x="12" y="-6" width="220" height="14" fill="#1a1b26"/>
+    <text x="16" y="5" class="mono pane-title">● Developer Health Matrix (8 Targets)</text>
+
+    <!-- Matrix Table -->
+    <g transform="translate(18, 32)">
+      <!-- Columns Header -->
+      <text x="0" y="0" class="mono node-header">Proxy Node / Target</text>
+      <text x="180" y="0" class="mono col-header">GitHub</text>
+      <text x="265" y="0" class="mono col-header">OpenAI</text>
+      <text x="350" y="0" class="mono col-header">Docker</text>
+      <text x="435" y="0" class="mono col-header">NPM</text>
+      <text x="520" y="0" class="mono col-header">PyPI</text>
+      <text x="605" y="0" class="mono col-header">Crates</text>
+      <text x="690" y="0" class="mono col-header">GoProxy</text>
+
+      <line x1="0" y1="10" x2="800" y2="10" stroke="#292e42" stroke-width="1"/>
+
+      <!-- Row 1: HK-BGP-01 -->
+      <g transform="translate(0, 32)">
+        <rect x="-4" y="-14" width="808" height="22" rx="3" fill="#1f2335"/>
+        <text x="0" y="1" class="mono node-header">▶ HK-BGP-01 (Now)</text>
+        <text x="180" y="1" class="mono cell-fast">38ms</text>
+        <text x="265" y="1" class="mono cell-fast">45ms</text>
+        <text x="350" y="1" class="mono cell-fast">52ms</text>
+        <text x="435" y="1" class="mono cell-fast">40ms</text>
+        <text x="520" y="1" class="mono cell-fast">58ms</text>
+        <text x="605" y="1" class="mono cell-fast">48ms</text>
+        <text x="690" y="1" class="mono cell-fast">22ms</text>
+      </g>
+
+      <!-- Row 2: HK-BGP-02 -->
+      <g transform="translate(0, 58)">
+        <text x="0" y="1" class="mono header-dim">  HK-BGP-02</text>
+        <text x="180" y="1" class="mono cell-fast">42ms</text>
+        <text x="265" y="1" class="mono cell-fast">49ms</text>
+        <text x="350" y="1" class="mono cell-fast">55ms</text>
+        <text x="435" y="1" class="mono cell-fast">44ms</text>
+        <text x="520" y="1" class="mono cell-fast">61ms</text>
+        <text x="605" y="1" class="mono cell-fast">50ms</text>
+        <text x="690" y="1" class="mono cell-fast">24ms</text>
+      </g>
+
+      <!-- Row 3: SG-Premium-01 -->
+      <g transform="translate(0, 84)">
+        <text x="0" y="1" class="mono header-dim">  SG-Premium-01</text>
+        <text x="180" y="1" class="mono cell-fast">65ms</text>
+        <text x="265" y="1" class="mono cell-fast">68ms</text>
+        <text x="350" y="1" class="mono cell-fast">72ms</text>
+        <text x="435" y="1" class="mono cell-fast">60ms</text>
+        <text x="520" y="1" class="mono cell-fast">78ms</text>
+        <text x="605" y="1" class="mono cell-fast">65ms</text>
+        <text x="690" y="1" class="mono cell-fast">35ms</text>
+      </g>
+
+      <!-- Row 4: JP-Tokyo-01 -->
+      <g transform="translate(0, 110)">
+        <text x="0" y="1" class="mono header-dim">  JP-Tokyo-01</text>
+        <text x="180" y="1" class="mono cell-mid">95ms</text>
+        <text x="265" y="1" class="mono cell-mid">102ms</text>
+        <text x="350" y="1" class="mono cell-mid">110ms</text>
+        <text x="435" y="1" class="mono cell-mid">98ms</text>
+        <text x="520" y="1" class="mono cell-mid">120ms</text>
+        <text x="605" y="1" class="mono cell-mid">105ms</text>
+        <text x="690" y="1" class="mono cell-fast">55ms</text>
+      </g>
+
+      <!-- Row 5: US-SiliconValley-01 -->
+      <g transform="translate(0, 136)">
+        <text x="0" y="1" class="mono header-dim">  US-SiliconValley-01</text>
+        <text x="180" y="1" class="mono cell-mid">145ms</text>
+        <text x="265" y="1" class="mono cell-mid">138ms</text>
+        <text x="350" y="1" class="mono cell-mid">160ms</text>
+        <text x="435" y="1" class="mono cell-mid">142ms</text>
+        <text x="520" y="1" class="mono cell-mid">175ms</text>
+        <text x="605" y="1" class="mono cell-mid">150ms</text>
+        <text x="690" y="1" class="mono cell-mid">130ms</text>
+      </g>
+
+      <!-- Row 6: DIRECT -->
+      <g transform="translate(0, 162)">
+        <text x="0" y="1" class="mono header-dim">  DIRECT</text>
+        <text x="180" y="1" class="mono cell-slow">Timeout</text>
+        <text x="265" y="1" class="mono cell-slow">Timeout</text>
+        <text x="350" y="1" class="mono cell-mid">280ms</text>
+        <text x="435" y="1" class="mono cell-fast">45ms</text>
+        <text x="520" y="1" class="mono cell-mid">180ms</text>
+        <text x="605" y="1" class="mono cell-mid">210ms</text>
+        <text x="690" y="1" class="mono cell-fast">12ms</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Footer Key Badges -->
+  <g transform="translate(40, 480)">
+    <!-- Badge: t -->
+    <rect x="0" y="-12" width="22" height="18" rx="3" class="key-cap"/>
+    <text x="7" y="1" class="mono key-text">t</text>
+    <text x="28" y="1" class="mono key-desc">Test Selected Target</text>
+
+    <text x="180" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: T / r -->
+    <rect x="194" y="-12" width="38" height="18" rx="3" class="key-cap"/>
+    <text x="200" y="1" class="mono key-text">T / r</text>
+    <text x="238" y="1" class="mono key-desc">Run All Health Matrix</text>
+
+    <text x="400" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: Enter -->
+    <rect x="414" y="-12" width="46" height="18" rx="3" class="key-cap"/>
+    <text x="420" y="1" class="mono key-text">Enter</text>
+    <text x="466" y="1" class="mono key-desc">Auto-Select Best Node</text>
+
+    <text x="630" y="1" class="mono key-sep">│</text>
+
+    <!-- Badge: ? -->
+    <rect x="644" y="-12" width="20" height="18" rx="3" class="key-cap"/>
+    <text x="651" y="1" class="mono key-text">?</text>
+    <text x="670" y="1" class="mono key-desc">Help</text>
+  </g>
+</svg>
